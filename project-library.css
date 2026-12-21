@@ -1,0 +1,60 @@
+/* V0.17: focused resource discovery and simplified project pages */
+.project-filter{margin:0 0 20px;display:grid;gap:14px}
+.project-filter .ux-grade-filter{display:flex;flex-wrap:wrap;gap:8px}
+.project-filter-fields{display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(100px,.6fr) minmax(180px,1.5fr);gap:13px;align-items:end}
+body[data-mode=teacher] .project-filter-fields{grid-template-columns:minmax(150px,1.1fr) minmax(100px,.6fr) minmax(180px,1.3fr) minmax(120px,.8fr)}
+.project-filter-fields .field{margin:0}
+.project-count{margin-left:4px;font-size:12px;opacity:.75}
+.project-library-grid,.project-unit-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.project-library-card .project-photo{height:130px}
+.project-library-card .activity-body{padding:14px}
+.project-card-meta{display:flex;gap:10px;justify-content:space-between;align-items:center;width:100%;font-size:12px;color:var(--muted)}
+.project-library-card h3 a{color:var(--text);text-decoration:none}
+.project-library-card h3 a:hover{text-decoration:underline}
+.project-library-card .activity-body p{font-size:13px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.project-topic-name{font-size:12px;color:var(--muted);margin:0 0 12px}
+.project-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:auto;width:100%;border-top:1px solid var(--line);padding-top:12px}
+.project-pagination{display:flex;justify-content:center;align-items:center;gap:14px;margin:24px 0}
+.project-empty{grid-column:1/-1}
+.project-section-heading{gap:14px;align-items:center}
+.project-reference-hub{margin-top:24px}
+.project-resource-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.project-objectives{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.project-objectives summary{cursor:pointer;font-weight:600}
+.project-objectives p{font-size:14px;margin:10px 0}
+.project-lab{margin-top:20px}
+.project-flow-header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.project-flow-header h3{margin:0}
+.project-flow-header p{margin:6px 0 0}
+.project-flow{display:flex;align-items:center;gap:10px;padding:22px 10px;background:#f5f8f9;border:1px solid var(--line);border-radius:12px;margin:15px 0}
+.project-flow-step{flex:1;min-width:0;padding:14px;border:1px solid #d5e0e5;border-radius:10px;background:#fff;display:flex;flex-direction:column;gap:10px;min-height:110px;justify-content:center;transition:border-color .2s,background .2s;line-height:1.6}
+.project-flow-step.active{border:2px solid #417b73;background:#e2f1ec;box-shadow:0 0 0 3px rgba(65,123,115,.09)}
+.project-flow-step.done{background:#f0f6f3}
+.project-flow-dot{background:#d9e4e6;border-radius:50%;height:26px;width:26px;display:grid;place-items:center;font-weight:600;font-size:13px}
+.project-flow-step.active .project-flow-dot{background:#417b73;color:white}
+.project-flow-arrow{color:#80949a;font-size:24px;flex:none}.project-playing .project-flow-arrow.flowing{color:#417b73;animation:projectFlowPulse .9s infinite alternate}
+@keyframes projectFlowPulse{from{transform:translateX(-2px);opacity:.5}to{transform:translateX(3px);opacity:1}}
+.project-flow-controls{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13px;text-align:center}
+.project-related{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
+.project-source-list>div{margin:12px 0;padding-bottom:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.project-source-list p{margin:5px 0}
+.project-topic-name{overflow-wrap:anywhere}
+@media(max-width:1050px){body[data-mode=teacher] .project-filter-fields,.project-filter-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.project-library-grid,.project-unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.project-filter-fields,body[data-mode=teacher] .project-filter-fields{grid-template-columns:1fr}.project-library-grid,.project-unit-grid{grid-template-columns:1fr}.project-library-card .project-photo{height:118px}.project-flow{flex-direction:column;align-items:stretch;padding:12px}.project-flow-step{min-height:70px;width:auto}.project-flow-arrow{text-align:center;transform:rotate(90deg)}.project-playing .project-flow-arrow.flowing{animation:none}.project-flow-controls{flex-wrap:wrap;justify-content:center}.project-flow-controls span{order:-1;width:100%}.project-flow-header{align-items:flex-start;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.project-playing .project-flow-arrow.flowing{animation:none}.project-flow-step{transition:none}}
+
+.project-demo{border:1px solid var(--line);border-radius:12px;padding:16px;margin:22px 0;background:#fafcfd}
+.project-demo h3{margin:0 0 6px}.project-demo .actions{margin:10px 0}
+.project-demo button.active{border-color:#417b73;background:#e0eee9;color:#285950}
+.project-demo-circuit{display:flex;align-items:center;gap:10px;padding-top:8px}
+.project-demo-circuit>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;min-height:115px;border-radius:9px;border:1px solid var(--line);background:#fff;gap:6px;text-align:center;font-size:14px}
+.project-demo-circuit>div>span{color:var(--muted);font-size:12px}
+.project-demo-arrow{font-size:24px;color:#61847b}
+.demo-lamp{width:28px;height:28px;border:3px solid #8b9ba3;background:#d9e1e3;border-radius:50%;margin:4px auto;transition:background .2s}
+.demo-lamp.on{background:#ffe189;border-color:#e9b249;box-shadow:0 0 16px rgba(255,186,65,.55)}
+.demo-lights{display:flex;gap:15px;text-align:center;font-size:12px}
+.demo-rotor{font-size:32px;color:#487e82;line-height:1.1;display:inline-block}
+.demo-rotor.forward{animation:demoSpin 1s linear infinite}.demo-rotor.reverse{animation:demoSpin 1s linear infinite reverse}
+@keyframes demoSpin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.project-demo-circuit{flex-direction:column;align-items:stretch}.project-demo-circuit>div{min-height:0;padding:12px}.project-demo-arrow{text-align:center;transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){.demo-rotor{animation:none!important}}

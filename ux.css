@@ -1,0 +1,216 @@
+/* V0.13 navigation and learning experience. Core simulations retain their original styling and behavior. */
+:root{--bg:#f5f7fa;--navy:#1c3444;--text:#263c4b;--muted:#617582;--green:#16786a;--line:#dce5e8;--radius:15px}
+[hidden]{display:none!important}
+body{font-size:16px}
+header{height:68px;gap:22px;box-shadow:0 1px 0 #253b4e06}
+header .topright{display:flex;align-items:center;gap:12px}
+header .brand{font-size:23px}
+header nav a{white-space:nowrap;font-size:15px;padding:10px 16px}
+header .ux-teacher-entry{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid #dce4e7;border-radius:9px;text-decoration:none;color:#536a77;font-size:13px;font-weight:650;white-space:nowrap}
+header .ux-teacher-entry:hover{border-color:#71ab9e;background:#e8f5ef;color:var(--green)}
+.ux-skip{position:fixed;left:12px;top:8px;z-index:100;transform:translateY(-200%);background:var(--green);color:white;padding:10px 16px;border-radius:8px}
+.ux-skip:focus{transform:none}
+#siteLayout{max-width:1440px;margin:auto;min-height:calc(100vh - 145px)}
+#app{max-width:1232px;min-width:0;width:100%;padding:36px 28px 54px;min-height:calc(100vh - 145px)}
+#app:focus{outline:none}
+body[data-mode=teacher] #siteLayout{display:grid;grid-template-columns:228px minmax(0,1fr);gap:0;align-items:start;max-width:1550px}
+body[data-mode=teacher] #app{max-width:none;padding:28px 30px 50px}
+#teacherSidebar{position:sticky;top:68px;min-width:0;border-right:1px solid var(--line);background:white;height:calc(100vh - 68px);overflow-y:auto;z-index:4}
+.ux-sidebar-inner{padding:24px 14px}
+.ux-sidebar-title{color:var(--navy);font-weight:780;font-size:17px;margin:0 10px 18px}
+#teacherNav{display:flex;flex-direction:column;gap:4px;align-items:stretch;position:static;padding:0;background:none;box-shadow:none}
+#teacherNav a{display:block;padding:12px 12px;font-size:14px;line-height:1.5;white-space:normal;color:var(--text);border:1px solid transparent}
+#teacherNav a.active{color:#0b6b5c;border-color:#c4e3d9;background:#e7f4ef;font-weight:750}
+.ux-nav-label{padding:17px 12px 3px;font-size:12px;font-weight:760;color:#6b808b}
+.ux-page-heading{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:24px}
+.ux-page-heading h1{font-size:clamp(28px,3vw,37px);line-height:1.35;letter-spacing:-.9px}
+.ux-page-heading p{color:var(--muted);margin-top:7px;font-size:15px}
+.ux-section{margin-top:36px}
+.ux-section>h2,.ux-section-heading{margin-bottom:16px}
+.ux-section-heading h2{font-size:24px}
+.ux-section-heading p{color:var(--muted);margin-top:4px;font-size:14px}
+.ux-grade-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ux-grade-card{display:flex;flex-direction:column;transition:transform .15s,border-color .15s,box-shadow .15s}
+.ux-grade-card:hover,.ux-course-card:hover,.ux-tool-card:hover,.ux-task-card:hover{border-color:#83b7aa;box-shadow:0 6px 24px #204a4710}
+.ux-grade-card:hover,.ux-tool-card:hover{transform:translateY(-2px)}
+.ux-grade-visual{height:170px;background:#eaf2f3;border-bottom:1px solid #dce7e9;overflow:hidden;position:relative}
+.ux-grade-7 .ux-grade-visual{background:#e8f2ed}
+.ux-grade-8 .ux-grade-visual{background:#e8f0f6}
+.ux-grade-9 .ux-grade-visual{background:#edf0f6}
+.ux-grade-visual canvas,.ux-course-art canvas,.ux-tool-art canvas{width:100%;height:100%;display:block}
+.ux-grade-body{padding:20px;display:flex;flex:1;flex-direction:column;gap:8px;min-width:0}
+.ux-grade-name{font-size:16px;font-weight:800;color:var(--green)}
+.ux-grade-card h2{font-size:21px;line-height:1.4;margin:0}
+.ux-grade-body p{color:var(--muted);font-size:14px;line-height:1.75;flex:1}
+.ux-card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;border-top:1px solid var(--line);padding-top:14px;margin-top:9px;color:var(--muted)}
+.ux-card-foot strong,.ux-link{color:var(--green);font-weight:750}
+.ux-resume{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid #bddbd4;padding:13px 16px;margin-top:15px;color:var(--green);font-weight:650;background:#e9f4ef;border-radius:10px;width:fit-content;max-width:100%;font-size:14px}
+.ux-resume:hover{background:#dff2e9}
+.ux-tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ux-tool-card{display:grid;grid-template-columns:104px minmax(0,1fr);gap:15px;padding:17px;align-items:center;transition:.15s}
+.ux-tool-art{height:100px;background:#edf4f5;border-radius:10px;overflow:hidden}
+.ux-tool-card h3{font-size:17px;line-height:1.45}
+.ux-tool-card p{font-size:13px;color:var(--muted);line-height:1.65;margin:6px 0 8px}
+.ux-link{font-size:13px}
+.ux-task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ux-task-card{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:20px;transition:.15s}
+.ux-task-card h3{font-size:17px}
+.ux-task-card p{font-size:14px;color:var(--muted);margin-top:6px}
+.ux-task-card>span{color:var(--green);font-size:20px;font-weight:700}
+.ux-support{padding:20px}
+.ux-support h2{font-size:20px}
+.ux-support details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.ux-support summary{cursor:pointer;font-weight:680;font-size:15px}
+.ux-support .education-intro{margin-top:18px}
+.ux-downloads{display:flex;flex-wrap:wrap;gap:8px}
+.ux-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 19px;font-size:13px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.ux-breadcrumb a{color:var(--green);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.ux-breadcrumb [aria-current]{color:#314d5e}
+.ux-catalog-filter{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;padding:16px 18px;margin-bottom:24px}
+.ux-grade-filter{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ux-filter-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 14px;color:var(--text);font-size:14px;font-weight:650;min-height:43px}
+.ux-filter-btn.active{background:var(--green);color:white;border-color:var(--green)}
+.ux-filter-btn:not(.active):hover{background:#f0f6f4}
+.ux-search{width:min(100%,360px);margin:0}
+.ux-list-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:16px}
+.ux-list-heading h2{font-size:21px}
+.ux-list-heading p{color:var(--muted);font-size:13px;white-space:nowrap}
+.ux-course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ux-course-card{display:flex;flex-direction:column;min-width:0;transition:box-shadow .15s,border-color .15s}
+.ux-course-main{display:flex;flex-direction:column;flex:1}
+.ux-course-art{height:134px;overflow:hidden;background:#eaf2f4;border-bottom:1px solid var(--line)}
+.ux-course-body{display:flex;flex-direction:column;flex:1;padding:16px;gap:7px}
+.ux-course-body h3{font-size:18px;line-height:1.45}
+.ux-course-body p{font-size:14px;color:var(--muted);flex:1;line-height:1.65}
+.ux-course-meta{color:#778e98;font-size:12px}
+.ux-course-actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 15px;border-top:1px solid var(--line)}
+.ux-course-actions .btn{font-size:13px}
+.ux-empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:14px}
+.ux-unit-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.ux-unit-nav .ux-breadcrumb{margin:0;flex:1;min-width:170px}
+.ux-unit-select{display:flex;align-items:center;gap:8px;min-width:0}
+.ux-unit-select label{font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
+.ux-unit-select select{width:200px;max-width:100%;font-size:14px}
+.ux-unit-select .btn{white-space:nowrap}
+.ux-lesson-heading{margin:10px 0 21px}
+.ux-lesson-heading h1{font-size:clamp(25px,3vw,35px)}
+.ux-stage-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#e9eef0;border:1px solid #dce5e8;border-radius:13px;padding:6px;margin-bottom:22px}
+.ux-stage-tab{display:flex;gap:9px;align-items:center;justify-content:center;background:transparent;color:#546b78;font-size:15px;line-height:1.45;font-weight:700;padding:12px 7px;min-height:49px;border-radius:8px;text-align:center}
+.ux-stage-tab span{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:50%;background:#d7e1e5;font-size:12px;color:#51707d}
+.ux-stage-tab.active{background:#fff;box-shadow:0 2px 5px #253b4e13;color:var(--green)}
+.ux-stage-tab.active span{background:var(--green);color:white}
+.ux-stage-tab:hover:not(.active){background:#e0e9ea}
+.ux-stage-panel{min-width:0}
+.ux-stage-heading{margin:0 0 16px}
+.ux-stage-heading h2{font-size:23px}
+.ux-stage-heading p{color:var(--muted);font-size:14px;margin-top:6px}
+.ux-knowledge-grid,.ux-example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ux-knowledge,.ux-example{padding:22px}
+.ux-knowledge h3,.ux-example h3{font-size:18px;line-height:1.45}
+.ux-knowledge p,.ux-example p{color:#415e6d;font-size:15px;line-height:1.85;margin-top:8px}
+.ux-example{border-left:4px solid #8ebeb3}
+.ux-lesson-objectives{padding:16px 18px;margin-top:16px}
+.ux-lesson-objectives summary{font-size:14px;font-weight:700;cursor:pointer}
+.ux-lesson-objectives p{font-size:14px;color:var(--muted);margin-top:10px}
+.ux-lab-panel{padding:22px}
+.ux-lab-choice{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:17px;background:#f2f6f7;border:1px solid #dde7eb;border-radius:10px;padding:12px}
+.ux-lab-choice label{font-weight:730;font-size:14px;white-space:nowrap}
+.ux-lab-choice select{max-width:420px;flex:1;min-width:170px}
+.ux-practice-guide{margin-top:20px}
+.ux-practice-guide h3{margin-top:22px}
+.ux-lesson-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:25px;padding-top:18px;border-top:1px solid var(--line)}
+.ux-lesson-footer #uxStageStatus{min-width:0;text-align:center}
+.ux-teacher-stages .ux-stage-nav{margin-top:24px}
+.ux-teacher-save{position:sticky;bottom:0;padding:12px;background:#f7faf9eF;border:1px solid var(--line);border-radius:10px;margin-top:18px;box-shadow:0 -5px 18px #254c4210;z-index:5;justify-content:flex-end}
+.ux-teacher-stages [data-ux-panel=materials]>.card+.card{margin-top:16px}
+body[data-mode=student] .project-photo-placeholder small{display:none}
+body[data-mode=student] .practice-overview .small.muted{display:none}
+body[data-mode=teacher] .resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-mode=teacher] .resource-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-mode=teacher] .resource-filter-grid .btn{justify-self:start}
+body[data-mode=teacher] .resource-filter-grid.resource-org-filter{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-mode=teacher] .resource-card{overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #4f9cc7;outline-offset:3px}
+@media(min-width:1101px) and (max-width:1400px){body[data-mode=teacher] .ux-tool-grid{grid-template-columns:1fr}body[data-mode=teacher] .ux-tool-card{grid-template-columns:112px 1fr}body[data-mode=teacher] .two-col{grid-template-columns:minmax(0,1fr) 260px}body[data-mode=teacher] .workspace{grid-template-columns:132px minmax(0,1fr) 235px}body[data-mode=teacher] .tl-studio{grid-template-columns:minmax(0,1fr)}body[data-mode=teacher] .tl-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}body[data-mode=teacher] .ux-grade-visual{height:132px}}
+@media(max-width:1100px){
+ body[data-mode=teacher] #siteLayout{display:block}
+ body[data-mode=teacher] #teacherSidebar{display:none;position:fixed;top:68px;left:0;right:0;width:auto;height:auto;max-height:calc(100vh - 68px);box-shadow:0 9px 24px #1c344425;z-index:10}
+ body[data-mode=teacher] #teacherSidebar.open{display:block}
+ body[data-mode=teacher] #mobileNav{display:inline-block}
+ body[data-mode=teacher] .ux-sidebar-inner{padding:16px}
+ body[data-mode=teacher] #teacherNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #teacherNav .ux-nav-label{grid-column:1/-1;padding-top:8px}
+ body[data-mode=teacher] nav#mainNav{display:none}
+ .ux-tool-card{grid-template-columns:minmax(0,1fr);gap:10px}
+ .ux-tool-art{height:113px}
+}
+@media (max-width:800px){
+ header{height:62px;padding:0 14px}
+ header .brand{font-size:20px;gap:8px}
+ header .ux-teacher-entry{padding:7px 9px;min-height:35px;font-size:12px}
+ header .topright{gap:7px}
+ body[data-mode=teacher] #teacherSidebar{top:62px;max-height:calc(100vh - 62px)}
+ #app,body[data-mode=teacher] #app{padding:23px 16px 38px}
+ .ux-page-heading{flex-wrap:wrap;gap:12px;margin-bottom:18px}
+ .ux-grade-grid{gap:10px}
+ .ux-grade-body{padding:14px;gap:6px}
+ .ux-grade-card h2{font-size:18px}
+ .ux-grade-visual{height:128px}
+ .ux-grade-body p{font-size:13px}
+ .ux-card-foot{font-size:12px;gap:5px}
+ .ux-course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .ux-catalog-filter{flex-direction:column;align-items:stretch;gap:12px;padding:13px}
+ .ux-search{width:100%}
+ .ux-tool-grid{gap:10px}
+ .ux-tool-card{padding:12px}
+ .ux-tool-art{height:90px}
+ .ux-stage-tab{font-size:14px;gap:6px;padding:10px 4px;flex-direction:column}
+ .ux-stage-tab span{flex:0 0 23px;width:23px;height:23px}
+ .ux-stage-nav{gap:4px;margin-bottom:18px}
+ .ux-unit-nav{gap:11px}
+ .ux-unit-nav .ux-breadcrumb{flex-basis:100%}
+ .ux-unit-select{width:100%}
+ .ux-unit-select select{flex:1;width:0;min-width:0}
+ .ux-knowledge,.ux-example{padding:17px}
+ .ux-task-card{padding:16px}
+ .ux-lab-panel{padding:14px}
+}
+@media(max-width:520px){
+ .ux-grade-grid{grid-template-columns:1fr;gap:12px}
+ .ux-grade-card{display:grid;grid-template-columns:108px minmax(0,1fr)}
+ .ux-grade-visual{height:100%;min-height:145px;border-bottom:0;border-right:1px solid var(--line)}
+ .ux-grade-body{padding:13px}
+ .ux-card-foot{margin-top:3px;padding-top:8px}
+ .ux-grade-name{font-size:14px}
+ .ux-tool-grid{grid-template-columns:1fr}
+ .ux-tool-card{grid-template-columns:90px minmax(0,1fr)}
+ .ux-tool-art{height:82px}
+ .ux-course-art{height:100px}
+ .ux-course-body{padding:12px}
+ .ux-course-body h3{font-size:16px}
+ .ux-course-body p{font-size:13px}
+ .ux-course-actions{padding:10px}
+ .ux-filter-btn{padding:9px 11px;font-size:13px}
+ .ux-knowledge-grid,.ux-example-grid,.ux-task-grid{grid-template-columns:1fr}
+ .ux-lesson-footer .btn{font-size:12px;padding:10px 9px}
+ #uxStageStatus{font-size:11px}
+ .ux-lab-choice{gap:8px}
+ .ux-lab-choice select{min-width:100%;width:100%}
+ .ux-lab-choice #uxLabCount{display:none}
+ .ux-unit-select label{display:none}
+ .ux-unit-select .btn{font-size:12px;padding:8px}
+ .ux-stage-tab{font-size:12px;min-height:65px;line-height:1.4}
+ body[data-mode=teacher] .resource-grid{grid-template-columns:1fr}
+ .ux-teacher-save .btn{font-size:13px;padding:8px 11px}
+ .ux-teacher-save{justify-content:center}
+ .ux-list-heading h2{font-size:18px}
+}
+@media(max-width:340px){.ux-course-grid{grid-template-columns:1fr}.ux-grade-card{grid-template-columns:88px minmax(0,1fr)}}
+@media print{#teacherSidebar,.ux-stage-nav,.ux-unit-nav,.ux-teacher-save,.ux-lesson-footer,.ux-skip{display:none!important}#siteLayout,body[data-mode=teacher] #siteLayout{display:block}#app,body[data-mode=teacher] #app{padding:0;max-width:none}.ux-stage-panel[hidden]{display:block!important}.ux-stage-panel{margin-bottom:15px}.ux-teacher-goal{display:block}}
+.ux-orbit-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0 12px}
+.ux-orbit-controls .actions{gap:6px}
+.ux-orbit-controls .btn{font-size:13px}
+@media(min-width:1101px){body[data-mode=teacher] #mobileNav{display:none!important}}
+.ux-studio-guide{padding:12px 17px;margin-bottom:16px}
+.ux-studio-guide summary{cursor:pointer;font-weight:700;color:var(--green);font-size:14px}
+.ux-studio-guide ol{padding-left:21px;margin:11px 0 3px;font-size:14px;line-height:1.9;color:var(--text)}

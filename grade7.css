@@ -1,0 +1,13 @@
+.seven-visual {background:#edf3f4;border:1px solid #dbe5e7;min-height:280px}
+.seven-visual canvas {display:block;width:100%;height:clamp(280px,40vw,410px);touch-action:none}
+.seven-timeline {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.seven-timeline .btn{white-space:normal;justify-content:center;text-align:center;min-height:42px}
+.seven-board-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:18px 0}
+.seven-board-fields .field{margin:0}
+.seven-board-fields textarea{resize:vertical;width:100%;min-height:76px}
+.seven-sketch{border:1px solid #b9cdd3;background:#fff;border-radius:10px;overflow:hidden;margin:10px 0 16px}
+.seven-sketch canvas{display:block;width:100%;height:auto;aspect-ratio:800/420;touch-action:none;cursor:crosshair}
+.seven-analysis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.seven-analysis>div{border:1px solid #dce6e6;background:#f5f9f8;padding:12px;border-radius:9px}
+.seven-analysis strong{display:block;margin-bottom:5px;color:#28574f}
+@media(max-width:640px){.seven-board-fields,.seven-analysis{grid-template-columns:1fr}.seven-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.seven-visual canvas{height:300px}}
